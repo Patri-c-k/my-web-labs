@@ -1,0 +1,89 @@
+/* Фон страницы */
+body {
+    margin: 0;
+    background: #e5e5e5;
+    font-family: Arial, sans-serif;
+}
+
+/* Центрируем фиксированный шаблон */
+.wrapper {
+    width: 1280px;
+    margin: 0 auto;
+    background: #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+/* Шапка */
+.header {
+    height: 120px;
+    background: #4a90e2;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+/* Основная сетка */
+.layout {
+    display: flex;
+    padding: 20px;
+    gap: 20px;
+}
+
+/* Колонки */
+.col-left,
+.col-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.col-left {
+    width: 300px;
+}
+
+.col-center {
+    width: 500px;
+}
+
+.col-right {
+    width: 400px;
+    /* растягиваем блоки 5 и 6 */
+    justify-content: space-between;
+}
+
+/* Ячейки */
+.cell {
+    min-height: 120px; /* вместо фиксированной высоты */
+    background: #f5a623;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Правые ячейки растягиваются равномерно */
+.col-right .cell {
+    flex: 1;
+}
+
+/* Центральный высокий блок */
+.tall {
+    height: 400px;
+    background: #7ed321;
+}
+
+/* Подвал */
+.footer {
+    height: 100px;
+    background: #333;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}

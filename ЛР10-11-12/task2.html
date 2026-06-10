@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Задание 2 — Цикл while</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Courier New', monospace;
+      background: #0f0f1a;
+      color: #e0e0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 80px 20px 40px;
+    }
+    .back {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      color: #7ecfff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      border: 1px solid #2a2a4a;
+      padding: 8px 14px;
+      border-radius: 4px;
+      transition: border-color 0.2s;
+    }
+    .back:hover { border-color: #7ecfff; }
+    .card {
+      background: #16162a;
+      border: 1px solid #2a2a4a;
+      border-radius: 10px;
+      padding: 36px;
+      max-width: 560px;
+      width: 100%;
+    }
+    .task-label {
+      font-size: 0.75rem;
+      color: #7ecfff;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 1.2rem; margin-bottom: 6px; }
+    .topic { font-size: 0.8rem; color: #555; margin-bottom: 28px; }
+    .output-area {
+      background: #0f0f1a;
+      border: 1px solid #2a2a4a;
+      border-radius: 6px;
+      padding: 20px 24px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+    .output-area p {
+      font-size: 0.9rem;
+      line-height: 2;
+      color: #c0e0ff;
+    }
+    .output-area p span.num {
+      color: #444;
+      margin-right: 8px;
+      font-size: 0.75rem;
+    }
+    .desc {
+      margin-top: 20px;
+      font-size: 0.75rem;
+      color: #444;
+      line-height: 1.7;
+    }
+    code {
+      background: #0f0f1a;
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: #7ecfff;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <a class="back" href="index.html">← Назад</a>
+  <div class="card">
+    <div class="task-label">Задание 2 · 1 балл</div>
+    <h1>Цикл while</h1>
+    <div class="topic">Операторы организации циклов</div>
+    <div class="output-area" id="output"></div>
+    <div class="desc">
+      Скрипт размещён в <code>&lt;body&gt;</code>.<br>
+      Переменная <code>n = 15</code> (номер варианта).<br>
+      Используется оператор цикла <code>while</code>.
+    </div>
+  </div>
+
+  <script>
+    var n = 15;
+    var i = 1;
+    var container = document.getElementById('output');
+    while (i <= n) {
+      var p = document.createElement('p');
+      p.innerHTML = '<span class="num">' + i + '.</span> Марцулевич Патрик';
+      container.appendChild(p);
+      i++;
+    }
+  </script>
+</body>
+</html>

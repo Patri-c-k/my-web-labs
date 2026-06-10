@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Сайт-БЛОГ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1 class="title-main">Моё портфолио</h1>
+
+    <section id="about-me">
+        <p>Меня зовут Патрик, мне 17 лет. Родился в агрогородке Одельск, окончил там школу и после поступил в Политехннический колледж, на специальность "техник-программист".</p>
+    </section>
+
+    <h1 class="title-main">Мои увлечения</h1>
+    <ol id="hobbies">
+        <li>Занятия в зале</li>
+        <li>Играть в компьютер</li>
+        <li>Чтение</li>
+        <li>Программирование</li>
+    </ol>
+
+    <h1 class="title-main">Мое фото</h1>
+    <img src="image/patrick.jpg" width="400" height="500" alt="patrick">
+
+    <h1 class="title-main">Мой жим гантелей</h1>
+    <p>Каждая гантеля весит по 30 кг</p>
+    <video controls>
+        <source src="media/press.mp4" type="video/mp4">
+    </video>
+
+    <h1 class="title-main">
+        <a href="https://store.steampowered.com/app/730/CounterStrike_2/" target="_blank">Моя любимая игра</a>
+    </h1>
+
+    <h1 class="title-main">Любимая песня</h1>
+    <p>Она использовалась на титрах в сериале "Dexter"</p>
+    <audio controls>
+        <source src="media/Dexter_-_Blood_Theme_piano_cover_.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- ВОТ ТАБЛИЦА — она будет работать -->
+    <h1 class="title-main">ЯП, которые изучал/изучаю</h1>
+    <table>
+        <caption>Языки программирования</caption>
+        <tr>
+            <th>2 курс</th>
+            <th>3 курс</th>
+        </tr>
+        <tr>
+            <td>C++</td>
+            <td>C#</td>
+        </tr>
+        <tr>
+            <td>Python</td>
+            <td>PHP</td>
+        </tr>
+        <tr>
+            <td>Assembler</td>
+            <td></td>
+        </tr>
+    </table>
+
+    <section id="contact">
+        <h2 class="title-main">Напиши мне</h2>
+        <form>
+            <label>Имя:</label><br>
+            <input type="text"><br><br>
+
+            <label>Email:</label><br>
+            <input type="email"><br><br>
+
+            <label>Тема:</label><br>
+            <select>
+                <option>Вопрос</option>
+                <option>Предложение</option>
+            </select><br><br>
+
+            <label>Срочно?</label><br>
+            <input type="radio" name="urgent"> Да<br>
+            <input type="radio" name="urgent"> Нет<br><br>
+
+            <label>Что нужно:</label><br>
+            <input type="checkbox"> Сайт<br>
+            <input type="checkbox"> Помощь<br><br>
+
+            <label>Сообщение:</label><br>
+            <textarea rows="3" cols="30"></textarea><br><br>
+
+            <button type="submit">Отправить</button>
+            <button type="reset">Очистить</button>
+        </form>
+    </section>
+
+    <section id="register">
+        <h2 class="title-main">Регистрация</h2>
+        <form>
+            <label>Имя пользователя:</label><br>
+            <input type="text" required><br><br>
+
+            <label>Email:</label><br>
+            <input type="email" required><br><br>
+
+            <label>Пароль:</label><br>
+            <input type="password" required><br><br>
+
+            <label>Повторите пароль:</label><br>
+            <input type="password" required><br><br>
+
+            <button type="submit">Зарегистрироваться</button>
+            <button type="reset">Очистить</button>
+        </form>
+    </section>
+
+    <section id="login">
+        <h2 class="title-main">Авторизация</h2>
+        <form>
+            <label>Email:</label><br>
+            <input type="email" required><br><br>
+
+            <label>Пароль:</label><br>
+            <input type="password" required><br><br>
+
+            <button type="submit">Войти</button>
+            <button type="reset">Очистить</button>
+        </form>
+    </section>
+
+    <h1 class="title-main">Мой <a href="https://github.com/Patri-c-k" target="_blank">GitHub</a></h1>
+
+    <h2 class="title-main">Мои соцсети</h2>
+    <a href="https://www.instagram.com/_patrik_martsulevich_/" target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" width="50">
+    </a>
+
+    <footer>
+        <p>© 2026 Марцулевич Патрик</p>
+        <p>Gmail: marculevicpatrik@gmail.com</p>
+        <p><a href="mailto:marculevicpatrik@gmail.com">Написать мне на почту</a></p>
+    </footer>
+
+</body>
+</html>

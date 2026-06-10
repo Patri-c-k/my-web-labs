@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вариант 26 — JS Задания</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Courier New', monospace;
+      background: #0f0f1a;
+      color: #e0e0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    .header h1 {
+      font-size: 2rem;
+      color: #7ecfff;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .header p {
+      color: #888;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      max-width: 900px;
+      width: 100%;
+    }
+    .card {
+      background: #16162a;
+      border: 1px solid #2a2a4a;
+      border-radius: 8px;
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s, transform 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card:hover {
+      border-color: #7ecfff;
+      transform: translateY(-3px);
+    }
+    .card-num {
+      font-size: 0.75rem;
+      color: #7ecfff;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: bold;
+      color: #e0e0f0;
+      line-height: 1.4;
+    }
+    .card-topic {
+      font-size: 0.8rem;
+      color: #666;
+    }
+    .card-points {
+      margin-top: auto;
+      font-size: 0.75rem;
+      color: #4caf7d;
+      letter-spacing: 1px;
+    }
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: #2a2a4a;
+      margin: 4px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Вариант 26</h1>
+    <p>Синтаксис и операторы JS · Встроенные объекты · Способы внедрения скриптов</p>
+  </div>
+  <div class="grid">
+    <a class="card" href="task1.html">
+      <span class="card-num">Задание 1</span>
+      <div class="divider"></div>
+      <span class="card-title">Текущее время: часы и минуты</span>
+      <span class="card-topic">Объект Date</span>
+      <span class="card-points">1.5 балла</span>
+    </a>
+    <a class="card" href="task2.html">
+      <span class="card-num">Задание 2</span>
+      <div class="divider"></div>
+      <span class="card-title">Вывод строки 15 раз через while</span>
+      <span class="card-topic">Операторы циклов</span>
+      <span class="card-points">1 балл</span>
+    </a>
+    <a class="card" href="task3.html">
+      <span class="card-num">Задание 3</span>
+      <div class="divider"></div>
+      <span class="card-title">Массив: сортировка и перестановка</span>
+      <span class="card-topic">Объект Array</span>
+      <span class="card-points">3 балла</span>
+    </a>
+    <a class="card" href="task4.html">
+      <span class="card-num">Задание 4</span>
+      <div class="divider"></div>
+      <span class="card-title">Решение уравнения, внешний .js файл</span>
+      <span class="card-topic">Объект Math</span>
+      <span class="card-points">3 балла</span>
+    </a>
+    <a class="card" href="task5.html">
+      <span class="card-num">Задание 5</span>
+      <div class="divider"></div>
+      <span class="card-title">Работа со строками STRING</span>
+      <span class="card-topic">Объект String</span>
+      <span class="card-points">—</span>
+    </a>
+  </div>
+</body>
+</html>

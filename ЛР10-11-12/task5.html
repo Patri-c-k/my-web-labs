@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Задание 5 — Работа со строками</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Courier New', monospace;
+      background: #0f0f1a;
+      color: #e0e0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 80px 20px 40px;
+    }
+    .back {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      color: #7ecfff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      border: 1px solid #2a2a4a;
+      padding: 8px 14px;
+      border-radius: 4px;
+      transition: border-color 0.2s;
+    }
+    .back:hover { border-color: #7ecfff; }
+    .card {
+      background: #16162a;
+      border: 1px solid #2a2a4a;
+      border-radius: 10px;
+      padding: 36px;
+      max-width: 640px;
+      width: 100%;
+    }
+    .task-label {
+      font-size: 0.75rem;
+      color: #7ecfff;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 1.2rem; margin-bottom: 6px; }
+    .topic { font-size: 0.8rem; color: #555; margin-bottom: 28px; }
+
+    .str-block {
+      background: #0f0f1a;
+      border: 1px solid #2a2a4a;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+    }
+    .str-label {
+      font-size: 0.7rem;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .str-value {
+      font-size: 0.95rem;
+      color: #c0e0ff;
+    }
+    .str-value .highlight {
+      background: #2a1a00;
+      color: #ff9a3c;
+      border-radius: 2px;
+      padding: 0 3px;
+    }
+    .str-value .highlight-11 {
+      background: #001a10;
+      color: #4caf7d;
+      border-radius: 2px;
+      padding: 0 3px;
+    }
+
+    .results { display: flex; flex-direction: column; gap: 14px; }
+    .result-item {
+      background: #0f0f1a;
+      border: 1px solid #2a2a4a;
+      border-radius: 6px;
+      padding: 16px 18px;
+    }
+    .result-item .r-num {
+      font-size: 0.7rem;
+      color: #7ecfff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+    .result-item .r-q {
+      font-size: 0.85rem;
+      color: #888;
+      margin-bottom: 8px;
+    }
+    .result-item .r-a {
+      font-size: 1rem;
+      color: #4caf7d;
+    }
+    .result-item .r-a.not-found { color: #ff5c5c; }
+    .result-item .r-detail {
+      margin-top: 6px;
+      font-size: 0.75rem;
+      color: #555;
+    }
+    code {
+      background: #16162a;
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: #7ecfff;
+    }
+  </style>
+</head>
+<body>
+  <a class="back" href="index.html">← Назад</a>
+  <div class="card">
+    <div class="task-label">Задание 5</div>
+    <h1>Работа со строками STRING</h1>
+    <div class="topic">Объект String</div>
+
+    <!-- Строки -->
+    <div class="str-block">
+      <div class="str-label">Строка s1</div>
+      <div class="str-value" id="s1-display"></div>
+    </div>
+    <div class="str-block">
+      <div class="str-label">Строка S2</div>
+      <div class="str-value" id="s2-display"></div>
+    </div>
+
+    <!-- Результаты -->
+    <div class="results" id="results"></div>
+  </div>
+
+  <script>
+    var s1 = 'Я люблю Беларусь';
+    var S2 = 'Я учусь в Политехническом колледже';
+
+    // Отображение строк с подсветкой
+    document.getElementById('s1-display').textContent = s1;
+
+    // Подсветка 11-го символа в S2 (индекс 10)
+    var s2El = document.getElementById('s2-display');
+    var char11 = S2.charAt(10); // 11-й символ (индекс 10)
+    var before = S2.substring(0, 10);
+    var after = S2.substring(11);
+    s2El.innerHTML =
+      before +
+      '<span class="highlight-11">' + char11 + '</span>' +
+      after;
+
+    // 1. Длина строки S2
+    var len = S2.length;
+
+    // 2. Встречается ли слово "Минск" в s1
+    var searchWord = 'Минск';
+    var foundIndex = s1.indexOf(searchWord);
+    var found = foundIndex !== -1;
+
+    // 3. 11-й символ и его ASCII-код
+    var symbol11 = S2.charAt(10);
+    var ascii11 = S2.charCodeAt(10);
+
+    // Вывод результатов
+    var resultsEl = document.getElementById('results');
+    resultsEl.innerHTML =
+      '<div class="result-item">' +
+        '<div class="r-num">Задача 1</div>' +
+        '<div class="r-q">Длина строки S2</div>' +
+        '<div class="r-a">' + len + ' символов</div>' +
+        '<div class="r-detail">Метод: <code>S2.length</code></div>' +
+      '</div>' +
+
+      '<div class="result-item">' +
+        '<div class="r-num">Задача 2</div>' +
+        '<div class="r-q">Встречается ли слово «Минск» в строке s1?</div>' +
+        '<div class="r-a' + (found ? '' : ' not-found') + '">' +
+          (found ? 'Да, найдено на позиции ' + foundIndex : 'Нет, слово «Минск» не найдено') +
+        '</div>' +
+        '<div class="r-detail">Метод: <code>s1.indexOf("Минск")</code> вернул <code>' + foundIndex + '</code></div>' +
+      '</div>' +
+
+      '<div class="result-item">' +
+        '<div class="r-num">Задача 3</div>' +
+        '<div class="r-q">11-й символ строки S2 и его ASCII-код</div>' +
+        '<div class="r-a">«' + symbol11 + '» — ASCII-код: ' + ascii11 + '</div>' +
+        '<div class="r-detail">' +
+          'Метод: <code>S2.charAt(10)</code> → «' + symbol11 + '»<br>' +
+          'Метод: <code>S2.charCodeAt(10)</code> → ' + ascii11 +
+        '</div>' +
+      '</div>';
+  </script>
+</body>
+</html>

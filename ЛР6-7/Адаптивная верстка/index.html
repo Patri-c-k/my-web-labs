@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Адаптивный шаблон</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <nav class="menu">
+        <ul>
+            <li><a href="#">Главная</a></li>
+            <li><a href="#">О нас</a></li>
+            <li><a href="#">Услуги</a></li>
+            <li><a href="#">Контакты</a></li>
+        </ul>
+    </nav>
+</header>
+<main class="layout">
+    <!-- Левая колонка -->
+    <div class="col-left">
+        <div class="cell">
+            <br>
+            <img src="55-11.jpg" alt="Фото" style="width:100%; border-radius:8px;">
+        </div>
+        <div class="cell">
+            <br>
+            <p style="padding:10px; text-align:center;">
+                Это пример текста внутри блока. Здесь можно разместить описание или новости.
+            </p>
+        </div>
+        <div class="cell">
+            <table class="full-table">
+                <tr>
+                    <th>№</th>
+                    <th>Название</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Элемент A</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Элемент B</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <!-- Центральная колонка -->
+    <div class="col-center">
+        <div class="cell tall">4</div>
+    </div>
+    <!-- Правая колонка -->
+    <div class="col-right">
+        <div class="cell">5</div>
+        <div class="cell">6</div>
+    </div>
+</main>
+<footer class="footer">Подвал</footer>
+</body>
+</html>

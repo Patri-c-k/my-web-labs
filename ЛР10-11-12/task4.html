@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Задание 4 — Вычисление функции</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Courier New', monospace;
+      background: #0f0f1a;
+      color: #e0e0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .back {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      color: #7ecfff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      border: 1px solid #2a2a4a;
+      padding: 8px 14px;
+      border-radius: 4px;
+      transition: border-color 0.2s;
+    }
+    .back:hover { border-color: #7ecfff; }
+    .card {
+      background: #16162a;
+      border: 1px solid #2a2a4a;
+      border-radius: 10px;
+      padding: 40px;
+      max-width: 520px;
+      width: 100%;
+      text-align: center;
+    }
+    .task-label {
+      font-size: 0.75rem;
+      color: #7ecfff;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: #e0e0f0;
+    }
+    .topic {
+      font-size: 0.8rem;
+      color: #555;
+      margin-bottom: 32px;
+    }
+    .input-box {
+      margin-bottom: 20px;
+    }
+    input[type="text"] {
+      background: #0f0f1a;
+      border: 1px solid #2a2a4a;
+      border-radius: 5px;
+      color: #e0e0f0;
+      padding: 12px;
+      font-size: 1.1rem;
+      font-family: 'Courier New', monospace;
+      text-align: center;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input[type="text"]:focus {
+      border-color: #7ecfff;
+    }
+    button {
+      background: #7ecfff;
+      color: #0f0f1a;
+      border: none;
+      border-radius: 5px;
+      padding: 12px 28px;
+      font-size: 0.9rem;
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: opacity 0.2s;
+      width: 100%;
+      margin-bottom: 24px;
+    }
+    button:hover { opacity: 0.85; }
+    
+    /* Стили для блока успешного вывода в теле документа */
+    .result-display {
+      display: none; /* Скрыт по умолчанию */
+      border-radius: 6px;
+      padding: 16px;
+      font-size: 0.9rem;
+      text-align: left;
+      line-height: 1.5;
+      background: #111a16;
+      border: 1px solid #4caf7d;
+      color: #4caf7d;
+    }
+    .result-display.show {
+      display: block;
+    }
+
+    .desc {
+      margin-top: 28px;
+      font-size: 0.75rem;
+      color: #444;
+      line-height: 1.6;
+    }
+  </style>
+  <script src="task4.js" defer></script>
+</head>
+<body>
+  <a class="back" href="index.html">← Назад</a>
+  <div class="card">
+    <div class="task-label">Задание 4 · 3 балла</div>
+    <h1>Вычисление y = 1/(4 - x²)</h1>
+    <div class="topic">Обработка исключительных ситуаций</div>
+    
+    <div class="input-box">
+      <input type="text" id="x-value" placeholder="Введите значение X" autocomplete="off">
+    </div>
+
+    <button onclick="runTask4()">Вычислить</button>
+    
+    <div id="result-box" class="result-display"></div>
+    
+    <div class="desc">
+      Ошибки (ввод букв или X = ±2) обрабатываются через alert.<br>
+      Правильный расчет выводится на страницу в зелёную область.<br>
+      Логика вычислений вынесена во внешний файл task4.js.
+    </div>
+  </div>
+</body>
+</html>

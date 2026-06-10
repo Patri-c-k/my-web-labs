@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Задание 3 — Объект Array</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Courier New', monospace;
+      background: #0f0f1a;
+      color: #e0e0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 80px 20px 40px;
+    }
+    .back {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      color: #7ecfff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      border: 1px solid #2a2a4a;
+      padding: 8px 14px;
+      border-radius: 4px;
+      transition: border-color 0.2s;
+    }
+    .back:hover { border-color: #7ecfff; }
+    .card {
+      background: #16162a;
+      border: 1px solid #2a2a4a;
+      border-radius: 10px;
+      padding: 36px;
+      max-width: 600px;
+      width: 100%;
+    }
+    .task-label {
+      font-size: 0.75rem;
+      color: #7ecfff;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 1.2rem; margin-bottom: 6px; }
+    .topic { font-size: 0.8rem; color: #555; margin-bottom: 28px; }
+    .section { margin-bottom: 28px; }
+    .section-title {
+      font-size: 0.75rem;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+    .array-display {
+      background: #0f0f1a;
+      border: 1px solid #2a2a4a;
+      border-radius: 6px;
+      padding: 16px 20px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .cell {
+      background: #1e1e36;
+      border: 1px solid #3a3a6a;
+      border-radius: 4px;
+      padding: 10px 14px;
+      font-size: 1.1rem;
+      color: #e0e0f0;
+      min-width: 42px;
+      text-align: center;
+    }
+    .cell.highlight-max { border-color: #ff9a3c; color: #ff9a3c; }
+    .cell.highlight-last { border-color: #4caf7d; color: #4caf7d; }
+    .legend {
+      margin-top: 10px;
+      display: flex;
+      gap: 20px;
+      font-size: 0.75rem;
+      color: #555;
+    }
+    .legend span::before { content: '● '; }
+    .legend .l-max { color: #ff9a3c; }
+    .legend .l-last { color: #4caf7d; }
+    .steps {
+      margin-top: 28px;
+      font-size: 0.8rem;
+      color: #555;
+      line-height: 2;
+      border-top: 1px solid #2a2a4a;
+      padding-top: 20px;
+    }
+    .steps strong { color: #888; }
+    code {
+      background: #0f0f1a;
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: #7ecfff;
+    }
+  </style>
+</head>
+<body>
+  <a class="back" href="index.html">← Назад</a>
+  <div class="card">
+    <div class="task-label">Задание 3 · 3 балла</div>
+    <h1>Массив: сортировка и перестановка</h1>
+    <div class="topic">Работа с объектом Array</div>
+
+    <div class="section">
+      <div class="section-title">Исходный массив</div>
+      <div class="array-display" id="original"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">После сортировки по убыванию</div>
+      <div class="array-display" id="sorted"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">После перестановки последнего и максимального</div>
+      <div class="array-display" id="swapped"></div>
+      <div class="legend">
+        <span class="l-max">максимальный элемент</span>
+        <span class="l-last">последний элемент</span>
+      </div>
+    </div>
+
+    <div class="steps" id="steps"></div>
+  </div>
+
+  <script>
+    // Формируем массив из 7 целых элементов
+    var arr = [42, 7, 19, 55, 3, 31, 14];
+
+    // Функция для создания ячеек
+    function renderArray(containerId, array, highlightMax, highlightLast) {
+      var container = document.getElementById(containerId);
+      for (var i = 0; i < array.length; i++) {
+        var div = document.createElement('div');
+        div.className = 'cell';
+        if (highlightMax !== undefined && i === highlightMax) div.className += ' highlight-max';
+        if (highlightLast !== undefined && i === highlightLast) div.className += ' highlight-last';
+        div.textContent = array[i];
+        container.appendChild(div);
+      }
+    }
+
+    // Исходный массив
+    renderArray('original', arr);
+
+    // Сортировка по убыванию
+    var sorted = arr.slice().sort(function(a, b) { return b - a; });
+    renderArray('sorted', sorted);
+
+    // Поиск максимального элемента в отсортированном массиве
+    var maxIndex = 0;
+    for (var i = 1; i < sorted.length; i++) {
+      if (sorted[i] > sorted[maxIndex]) {
+        maxIndex = i;
+      }
+    }
+    var lastIndex = sorted.length - 1;
+
+    // Перестановка последнего и максимального
+    var swapped = sorted.slice();
+    var temp = swapped[lastIndex];
+    swapped[lastIndex] = swapped[maxIndex];
+    swapped[maxIndex] = temp;
+
+    renderArray('swapped', swapped, maxIndex, lastIndex);
+
+    // Описание шагов
+    var steps = document.getElementById('steps');
+    steps.innerHTML =
+      '<strong>Скрипт размещён в &lt;body&gt;</strong><br>' +
+      'Исходный массив: <code>[' + arr.join(', ') + ']</code><br>' +
+      'Отсортированный по убыванию: <code>[' + sorted.join(', ') + ']</code><br>' +
+      'Максимальный элемент: <code>' + sorted[maxIndex] + '</code> (индекс ' + maxIndex + ')<br>' +
+      'Последний элемент: <code>' + sorted[lastIndex] + '</code> (индекс ' + lastIndex + ')<br>' +
+      'После перестановки: <code>[' + swapped.join(', ') + ']</code>';
+  </script>
+</body>
+</html>

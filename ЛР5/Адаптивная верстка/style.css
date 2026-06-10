@@ -1,0 +1,217 @@
+/* Базовые стили */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #e5e5e5;
+    font-family: Arial, sans-serif;
+}
+
+/* Шапка */
+.header {
+    height: 120px;
+    background: #4a90e2;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+    padding: 0;
+    margin: 0;
+}
+
+.menu a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Подвал */
+.footer {
+    height: 100px;
+    background: #333;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+/* Основная область */
+.layout {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1600px;
+    margin: 0 auto;
+    background: #fff;
+}
+
+/* Колонки */
+.col-left {
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.col-center {
+    width: 40%;
+}
+
+.col-right {
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Ячейки */
+.cell {
+    background: #f5a623;
+    color: #fff;
+    display: flex;
+    flex-direction: column; /* ВАЖНО: позволяет таблице растянуться */
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+    min-height: 120px;
+}
+
+/* Делаем центральную колонку flex-контейнером */
+.col-center {
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Блок 4 — растягивается как 5 и 6 */
+.tall {
+    background: #7ed321;
+    height: auto;
+    min-height: 120px;
+}
+
+.col-center .tall {
+    flex: 1;
+}
+
+/* Таблица растягивается на весь блок */
+.full-table {
+    width: 100%;
+    height: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    color: #000;
+}
+
+.full-table th,
+.full-table td {
+    border: 1px solid #000;
+    padding: 10px;
+    text-align: center;
+}
+
+/* Растягиваем блоки 5 и 6 на ПК */
+.col-right .cell {
+    flex: 1;
+}
+.col-left .cell:first-child {
+    background: transparent; /* или #fff */
+    padding: 0; /* чтобы фото не отступало и не создавалось полос */
+}
+/*ПЛАНШЕТЫ 768–992*/
+@media (max-width: 992px) and (min-width: 768px) {
+
+    .layout {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .col-left {
+        width: calc(50% - 10px);
+    }
+
+    .col-center {
+        width: calc(50% - 10px);
+        display: flex;
+    }
+
+    .tall {
+        flex: 1;
+        height: auto;
+        min-height: 200px;
+    }
+
+    .cell {
+        min-height: 200px;
+    }
+
+    .col-right {
+        width: 100%;
+        display: flex;
+        gap: 20px;
+    }
+
+    .col-right .cell {
+        flex: 1;
+        min-height: 200px;
+    }
+}
+/*ТЕЛЕФОНЫ < 768 */
+@media (max-width: 767px) {
+
+    .menu ul {
+        flex-direction: column; /* меню в столбик */
+        gap: 10px;
+        align-items: center;
+    }
+
+    .menu a {
+        font-size: 18px; /* чуть меньше шрифт */
+    }
+
+    .header {
+        height: auto; /* чтобы шапка подстраивалась под высоту меню */
+        padding: 15px 0;
+        text-align: center;
+    }
+
+    .layout {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .col-left,
+    .col-center,
+    .col-right {
+        width: 100%;
+    }
+
+    .cell {
+        min-height: 90px;
+        font-size: 18px;
+    }
+
+    .tall {
+        height: 240px;
+    }
+
+    .header {
+        font-size: 22px;
+    }
+
+    .footer {
+        font-size: 18px;
+    }
+}

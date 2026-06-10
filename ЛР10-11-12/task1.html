@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Задание 1 — Объект Date</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Courier New', monospace;
+      background: #0f0f1a;
+      color: #e0e0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+    .back {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      color: #7ecfff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      border: 1px solid #2a2a4a;
+      padding: 8px 14px;
+      border-radius: 4px;
+      transition: border-color 0.2s;
+    }
+    .back:hover { border-color: #7ecfff; }
+    .card {
+      background: #16162a;
+      border: 1px solid #2a2a4a;
+      border-radius: 10px;
+      padding: 40px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+    }
+    .task-label {
+      font-size: 0.75rem;
+      color: #7ecfff;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      color: #e0e0f0;
+    }
+    .topic {
+      font-size: 0.8rem;
+      color: #555;
+      margin-bottom: 32px;
+    }
+    .result-box {
+      background: #0f0f1a;
+      border: 1px solid #2a2a4a;
+      border-radius: 6px;
+      padding: 24px;
+      margin-bottom: 28px;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #output {
+      font-size: 2rem;
+      color: #4caf7d;
+      letter-spacing: 3px;
+    }
+    #output.empty { font-size: 0.85rem; color: #444; }
+    button {
+      background: #7ecfff;
+      color: #0f0f1a;
+      border: none;
+      border-radius: 5px;
+      padding: 12px 28px;
+      font-size: 0.9rem;
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: opacity 0.2s;
+    }
+    button:hover { opacity: 0.85; }
+    .desc {
+      margin-top: 28px;
+      font-size: 0.75rem;
+      color: #444;
+      line-height: 1.6;
+    }
+  </style>
+  <script>
+    function showTime() {
+      var now = new Date();
+      var hours = now.getHours();
+      var minutes = now.getMinutes();
+      var pad = function(n) { return n < 10 ? '0' + n : n; };
+      
+      // Формируем строку времени
+      var timeStr = pad(hours) + ' ч : ' + pad(minutes) + ' мин';
+      
+      // Выводим результат в диалоговое (модальное) окно браузера
+      alert('Текущее время: ' + timeStr);
+    }
+  </script>
+</head>
+<body>
+  <a class="back" href="index.html">← Назад</a>
+  <div class="card">
+    <div class="task-label">Задание 1 · 1.5 балла</div>
+    <h1>Текущее время</h1>
+    <div class="topic">Работа с объектом Date</div>
+    <div class="result-box">
+      <!-- Блок остался, но теперь он не будет меняться, так как вывод ушел в alert -->
+      <span id="output" class="empty">Время появится в диалоговом окне</span>
+    </div>
+    <!-- Исправил текст на кнопке, так как код выводит время, а не год -->
+    <button onclick="showTime()">Показать время</button>
+    <div class="desc">
+      Скрипт размещён в &lt;head&gt; и вызывается при нажатии на кнопку.<br>
+      Выводит текущее количество часов и минут в диалоговое окно.
+    </div>
+  </div>
+</body>
+</html>

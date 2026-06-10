@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Главная страница — Лабораторные работы</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f7f6;
+      margin: 0;
+      padding: 40px 20px;
+      color: #333;
+    }
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    h1 {
+      text-align: center;
+      color: #007bff;
+      margin-bottom: 30px;
+    }
+    .menu-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .menu-item {
+      margin-bottom: 15px;
+    }
+    .menu-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      background: #f8f9fa;
+      color: #495057;
+      text-decoration: none;
+      border-radius: 8px;
+      border-left: 5px solid #007bff;
+      transition: all 0.2s ease-in-out;
+    }
+    .menu-link:hover {
+      background: #e9ecef;
+      transform: translateX(5px);
+    }
+    .badge {
+      font-size: 12px;
+      background: #6c757d;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Панель управления скриптами</h1>
+  
+  <ul class="menu-list">
+    <li class="menu-item">
+      <a class="menu-link" href="1.html-атрибут.html">
+        <span>Вариант 1: Вывод через HTML-атрибут (кнопка)</span>
+        <span class="badge">onclick</span>
+      </a>
+    </li>
+    <li class="menu-item">
+      <a class="menu-link" href="1.script(body).html">
+        <span>Вариант 2: Скрипт перед закрывающим тегом body</span>
+        <span class="badge">&lt;script&gt; в body</span>
+      </a>
+    </li>
+    <li class="menu-item">
+      <a class="menu-link" href="1.script(head).html">
+        <span>Вариант 3: Скрипт внутри тега head</span>
+        <span class="badge">&lt;script&gt; в head</span>
+      </a>
+    </li>
+    <li class="menu-item">
+      <a class="menu-link" href="1.внешний файл.html">
+        <span>Вариант 4: Подключение внешнего JS-файла</span>
+        <span class="badge">script.js</span>
+      </a>
+    </li>
+    <li class="menu-item">
+      <a class="menu-link" href="task2.html">
+        <span>Задание 2: Управляющие конструкции и циклы</span>
+        <span class="badge">task2.js</span>
+      </a>
+    </li>
+    <li class="menu-item">
+      <a class="menu-link" href="task3.html">
+        <span>Задание 3: Взаимодействие (Диалоговые окна)</span>
+        <span class="badge">task3.js</span>
+      </a>
+    </li>
+  </ul>
+</div>
+
+</body>
+</html>

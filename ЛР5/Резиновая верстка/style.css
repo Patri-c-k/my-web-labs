@@ -1,0 +1,86 @@
+/* Фон */
+body {
+    margin: 0;
+    background: #e5e5e5;
+    font-family: Arial, sans-serif;
+}
+
+/* Резиновый шаблон */
+.wrapper {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    background: #fff;
+}
+
+/* Шапка */
+.header {
+    height: 120px;
+    background: #4a90e2;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+/* Основная сетка */
+.layout {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Колонки */
+.col-left {
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.col-center {
+    width: 40%;
+}
+
+.col-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Ячейки */
+.cell {
+    background: #f5a623;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: bold;
+    min-height: 120px; /* чтобы не были меньше */
+}
+
+/* Правые блоки 5 и 6 — одинаковая высота */
+.col-right .cell {
+    flex: 1;
+}
+
+/* Высокий блок 4 */
+.tall {
+    height: 400px;
+    background: #7ed321;
+}
+
+/* Подвал */
+.footer {
+    height: 100px;
+    background: #333;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
